@@ -3,6 +3,67 @@
     <channel>
         <title>Hive</title>
         <item>
+            <title>0.10.0</title>
+            <pubDate>Tue, 08 Dec 2026 14:47:43 -0300</pubDate>
+            <sparkle:version>12</sparkle:version>
+            <sparkle:shortVersionString>0.10.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Hive 0.10.0 — Hive Chat and Marketplace
+
+A chat for each organization with specialists that work on your own Claude, Codex or opencode, and a Marketplace of skills and Claude Code plugins reviewed by the Hive team.
+
+### New
+
+- **Hive Chat.** Open a chat in an organization and talk to Bee, Builder, Guard, Taster, Bloom or Scout. They run on the Claude, Codex or opencode CLIs you already use, and the work happens in a worktree of its own, so your main branch is never touched. A chat can start without a project and link one later, or be born inside a project.
+- **Chats that survive a restart.** Conversations are saved on your Mac, encrypted with a key kept in your Keychain. After a restart or a crash, the chats that were open come back where you left off. Closing a tab keeps the chat in the sidebar, dimmed, until you delete it or the retention period you picked (15, 30, 60, 90, 120 or 365 days) passes without activity. A turn that was running when Hive stopped is shown as interrupted.
+- **Work across projects.** A chat can start subtasks in other projects of the same organization. Each project asks for your OK before anything starts.
+- **Replies that read well.** Agent replies show headings, lists, tables and code blocks, and each code block has a Copy button.
+- **A new empty chat.** The first screen is centered, with four ideas that fill the message box for you; nothing is sent until you press Enter.
+- **Attach files and images.** In a chat with a project, attach files or images with the paperclip or by dragging them in. The agent reads them where they are, read-only: Hive does not copy them, and only the files you attached are opened to the agent, never their folder. Images work with Claude and Codex.
+- **Delete what you want.** Delete one chat from the sidebar menu, or all history in Settings › General. Deleting also removes the session copy that Claude and Codex keep on your Mac for the chat.
+- **Marketplace.** A new Marketplace tab opens from the sidebar footer. It lists the packages included in Hive (spec-driven development, code review and systematic debugging), each with a switch, and the skills reviewed by the Hive team. A skill is text added to what the agent receives. It works with Claude, Codex and opencode in Hive Chat.
+- **Turn a skill on with your OK.** Hive shows what the skill can do on your Mac, which agents it works with and how many files it downloads, and asks you to confirm. Skills you turn on for the chat are installed in Hive's own folder: nothing is written to your Claude, Codex or opencode setup. A skill works best in new chats; a conversation that already started may keep going as it was.
+- **Install in Claude Code.** Some Marketplace items are plugins you can install in your own Claude Code, outside the Hive chat. Hive shows the exact command, where it comes from (a pinned commit), what it writes, how to undo it and how much of its code the Hive team read, and asks you to confirm. Then your own `claude` installs it in a terminal tab you can watch. Hive only records which item, version and date it installed. It does not update or remove the plugin for you: it tells you when there is a new version or when the team withdraws it, and shows the commands.
+- **Approve the spec before any code.** For a medium or large feature request, Bee plans a spec, design and tasks, and the chat stops with a card where you open the spec, approve it or ask for changes. Nothing is implemented before you approve. Choose Automatic, Always or Never on the spec-driven development page in the Marketplace; Automatic is the default and a project that already has its own flow (an AGENTS.md, CLAUDE.md or .specs folder) keeps it.
+- **See what was used.** Each chat turn shows which Marketplace skills it used.
+- **Skills turn themselves off.** If the Hive team turns off a skill because of a problem, it leaves your next chat turn and the Marketplace tells you why.
+- **Credits.** The spec-driven development package is an adapted version of the tlc-spec-driven skill by Felipe Rodrigues (Tech Lead's Club), under CC BY 4.0. The author and license are shown on its page, and the notice is in the About panel.
+
+### Improved
+
+- Quitting Hive now waits for agent turns to stop, so an agent no longer keeps spending quota after the app closes.
+- Closing a chat while its turn is still waiting for a free slot no longer runs the turn.
+- The privacy policy and terms on the website now describe the Marketplace and the Install in Claude Code option.
+
+### Security
+
+- The chat history is encrypted on disk and never written to logs or sent anywhere.
+- The git commits that Hive makes for a chat never run repository hooks.
+- A read-only opencode turn does not run in a folder that has its own opencode configuration.
+- Attachments never come from protected folders (keys, credentials, app data), and a link to one is judged by its target.
+- A folder that is a link to a protected folder (such as `~/.ssh`) is never offered for release.
+- The Marketplace catalog is signed, and every file is checked against a hash before it is used. An older catalog than the one you already have is refused, so a turned-off skill cannot come back.
+- The list of skills you have on, the text of your chats and the names of your projects are never sent. The only requests are for the catalog and the files of a skill you turn on.
+- Install in Claude Code only runs a fixed command of a signed item, with a commit pinned in it, after a confirmation that cannot be skipped. A plugin installed this way runs inside Claude Code with your permissions: read what Hive shows before you confirm.
+
+### Known limits
+
+- Attachments are only a path. If you move or delete a file after sending it, the restored chat shows it as not found and the agent cannot read it again. Pasting an image from the clipboard is not supported yet.
+- Commands you allow in a chat (for example `make` or `npm run`) can still act outside the chat's worktree; file edits stay inside it.
+- Claude and Codex keep their own copy of each session on your Mac so a chat can resume. Hive deletes it with the chat, but only while the agent is still installed and signed in.
+- Install in Claude Code works with Claude Code only. Codex and opencode do not have it yet. The Hive team's review of a plugin says how much of its code was read, and a review is not a guarantee.
+- Hive fetches the Marketplace catalog when it opens and when you open the Marketplace, at most once an hour. The Update catalog button asks for an update, at most once a minute. If the catalog expires and Hive cannot get a new one, catalog skills stop being used until it does. The packages included in Hive keep working.
+- There are no MCP servers in the Marketplace yet, only skills (text) and Claude Code plugins.
+- With opencode, a skill reached the model in every test, but the model did not always use it.
+- Not validated yet: VoiceOver on the new screens, the light theme and narrow windows in the Marketplace, the transition animation, and chats kept open for months (cleanup by retention runs when Hive opens or when you change the period).
+
+---
+
+*Hive is made by Zeep Labs.*
+]]></description>
+            <enclosure url="https://github.com/zeeplabs/zeep-hive-releases/releases/download/v0.10.0/Hive-0.10.0.dmg" length="31927307" type="application/octet-stream" sparkle:edSignature="CpqUCzOQpDjU4yXXY3rMxzvZkH5LG9t8CJKVBytSxafdIXxPTPhX1hl6aFRFJlAeXkrIjkScZHCl21gSJX00Ag=="/>
+        </item>
+        <item>
             <title>0.9.0</title>
             <pubDate>Fri, 27 Nov 2026 22:24:12 -0300</pubDate>
             <sparkle:version>11</sparkle:version>
@@ -64,58 +125,6 @@ Hive now sends small usage events with a random installation ID, and Settings sh
 *Hive is made by Zeep Labs.*
 ]]></description>
             <enclosure url="https://github.com/zeeplabs/zeep-hive-releases/releases/download/v0.8.0/Hive-0.8.0.dmg" length="25349775" type="application/octet-stream" sparkle:edSignature="Cp9Ou9VeqxNtKjjJX4H5cHc04kywnjmmoxs7hZqEEXLzbO2l7BfxHezoR3f7T8zLk4BFPpYjRRdDn9S3rvC+Bw=="/>
-        </item>
-        <item>
-            <title>0.7.0</title>
-            <pubDate>Thu, 26 Nov 2026 16:40:58 -0300</pubDate>
-            <sparkle:version>9</sparkle:version>
-            <sparkle:shortVersionString>0.7.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[## Hive 0.7.0 — agents that test your Mac apps, and a document viewer
-
-Claude Code agents opened by Hive can now open, read and control Mac apps to test them, with your approval for each session. And the files an agent mentions in the terminal now open inside Hive.
-
-### New
-
-- **Computer use (beta, off by default).** Turn on "Computer use by agents" in an organization's profile and Claude Code agents in sessions opened after that can list apps and windows, read a window, click, type, scroll, press keys and check what is on screen. It works in the background when the app allows it, and every action reports whether its effect was confirmed.
-- **Approval per session.** The first time an agent needs the computer, Hive asks you. You choose whether it may use only the app it asked for or any app, and whether it may use the mouse and keyboard in the foreground (off by default). The approval lasts until the session ends. The session tab shows when an agent can use the computer and when it is acting, and Stop takes the approval back at once.
-- **Tests tab.** When an agent runs a test, each step is recorded with a small screenshot, and the right panel's new Tests tab shows the runs of the visible project with their steps and results.
-- **Permissions guide.** Settings shows which macOS permissions computer use needs and opens the right place in System Settings.
-- **Document viewer.** Cmd-click on a file path in the terminal opens the file in a tab of the project. Markdown is shown formatted (headings, lists, task lists, tables, code blocks, quotes, links), JSON and YAML get colors, and other text files are shown as plain text. The tab updates when the agent rewrites the file and shows "removed" if it disappears. Cmd-F searches the document. It is read-only, never loads images or anything from the internet, and never runs a file: only plain text goes to the default app, and everything else goes to your code editor or the Finder.
-- **Code editor.** In Settings › General you can choose VS Code, Cursor, Zed, Sublime Text, Xcode or Nova. Cmd-click on a code file then opens it in that editor, at the cited line when the editor supports it, and the project's context menu gets "Open in <editor>". With no editor chosen, code opens as text in a Hive tab. Hive never hands code to the default app of its extension.
-
-### Improved
-
-- The scroll indicator of the right panel is thinner and follows the light and dark themes, and the sidebar no longer shows one.
-
-### Fixed
-
-- The terminal could stay smaller or larger than its panel after the screen was locked or the window moved to another monitor. It now fits the panel again by itself.
-- Cmd-click on a path at the end of a sentence ("see /repo/spec.md.") failed with "Link blocked" because the final period was taken as part of the path. A path that does not exist now shows a short notice instead of that alert.
-
-### Security
-
-- Hive itself never gets Accessibility or Screen Recording. Those permissions belong to a separate helper app inside Hive, "Hive Computer Use", which only answers Hive. Programs your agents run in the terminal do not inherit them.
-- The Hive that runs the session, System Settings, Keychain Access, password managers, terminals and script runners (Terminal, iTerm2, Script Editor, Automator, Shortcuts and similar), the Apple menu and system shortcuts (quit, log out, lock the screen, force quit) are always blocked, whatever you approve.
-- The agent sees a screenshot only when it asks for one, menus stay collapsed until it opens one, and passwords in secure fields are never read back. What the agent reads from the screen goes to its model provider, and the approval dialog says so.
-- The document viewer opens any file you Cmd-click, but only shows it on your screen: no network request, no execution, files above 5 MB or that are not text are refused.
-- Test screenshots stay on this Mac, in Hive's data folder. They are deleted after 14 days or when they pass 100 MB, and together with their project or organization.
-
-### Known limits
-
-- Tested with native Mac apps and Google Chrome. Safari pages may not show up for the agent; use Chrome for web tests.
-- In Chrome, clicking web content needs the foreground option.
-- Keys sent in the background did not reach the system Open and Save panel of TextEdit in our test; use the foreground option for those panels.
-- Only Claude Code agents opened by Hive can use the computer.
-- Document tabs do not come back after you restart Hive. Opening a file at a line (`file:12`) works only in editors that support it (VS Code and Cursor).
-- Markdown shows tables and code blocks with square corners, and a second paragraph inside a list item is joined to the item.
-- Not yet verified: macOS 14 and 15, Electron apps, the iOS Simulator and VoiceOver on the new screens.
-
----
-
-*Hive is made by Zeep Labs.*
-]]></description>
-            <enclosure url="https://github.com/zeeplabs/zeep-hive-releases/releases/download/v0.7.0/Hive-0.7.0.dmg" length="25250868" type="application/octet-stream" sparkle:edSignature="On/s5aG0jABotqTyfOVyP/jv9J6WZCeSsLvpWA68VY4Qr5F04px0O32sCJdVe34ZOnCe1zpsSkSTtofZapmODw=="/>
         </item>
     </channel>
 </rss>

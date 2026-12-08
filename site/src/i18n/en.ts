@@ -184,7 +184,7 @@ export const en: Dict = {
     {
       kicker: "Legal",
       title: "Privacy policy",
-      updated: "December 4, 2026",
+      updated: "December 8, 2026",
       intro: "This policy explains what Hive, the macOS app by ZeepLabs, does with data, and what the Hive website does. It is written in plain language.",
       sections: [
       { title: "Who is responsible", body: ["Zeep Labs (\"ZeepLabs\", \"we\"), a brand of XPass Tecnology, tax ID (CNPJ) 37.818.214/0001-80, based in São Paulo/SP, Brazil, makes Hive and decides how the data described here is handled.", "Contact for privacy matters and our data protection officer (encarregado): legal@zeeptecnologia.com.br. General contact: contato@zeeptecnologia.com.br."] },
@@ -217,7 +217,7 @@ export const en: Dict = {
     {
       kicker: "Legal",
       title: "Terms of use",
-      updated: "November 27, 2026",
+      updated: "December 8, 2026",
       intro: "These terms govern the use of Hive, the macOS app by ZeepLabs, downloaded from this project's Releases or from this website.",
       sections: [
       { title: "Who we are and acceptance", body: ["Hive is a product of Zeep Labs, a brand of XPass Tecnology, tax ID (CNPJ) 37.818.214/0001-80, based in São Paulo/SP, Brazil. By installing or using Hive you accept these terms and the privacy policy. If you do not accept them, do not install or use Hive."] },

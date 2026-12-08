@@ -1,0 +1,34 @@
+name: Marketplace catalog expiry
+
+# The app stops using catalog items when the signed catalog expires, so an expiring catalog must be re-signed in time.
+on:
+  schedule:
+    - cron: '0 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check how long the live catalog stays valid
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          json=$(curl -fsS https://hive.zeeplabs.com.br/market/catalog.json)
+          expires=$(echo "$json" | jq -r .expiresAt)
+          left=$(( ( $(date -d "$expires" +%s) - $(date +%s) ) / 86400 ))
+          echo "The catalog expires at $expires ($left days left)."
+          if [ "$left" -lt 10 ]; then
+            open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "Marketplace catalog expires in:title" --json number --jq length)
+            if [ "$open" = "0" ]; then
+              gh issue create --repo "$GITHUB_REPOSITORY" \
+                --title "Marketplace catalog expires in $left days" \
+                --body "The signed Marketplace catalog expires at $expires. Re-sign it (\`hive-market build\`, which raises the sequence) and publish through a pull request, see market/README.md. After that date the app stops using catalog items."
+            fi
+            exit 1
+          fi

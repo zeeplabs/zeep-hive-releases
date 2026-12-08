@@ -4,8 +4,9 @@ This folder is what the Hive app reads at `https://hive.zeeplabs.com.br/market/`
 `catalog.json.sig`) and one folder per item version (`<id>/<version>/`). Everything here is public and goes through a
 pull request. `item.json` and this README are **not** published (CI leaves them out of the site).
 
-Today the catalog accepts **skills** only (text added to what an agent receives). MCP servers and plugins are not
-accepted yet.
+Today the catalog accepts **skills** (text added to what an agent receives, activated in the Hive Chat) and **plugins
+for Claude Code** (installed by the user's own `claude` in a terminal tab, see "Adding a plugin" below). MCP servers are
+not accepted yet.
 
 ## What the app checks
 
@@ -99,6 +100,34 @@ cd <path-to>/zeep-hive-releases/market && python3 -m http.server 8765 --bind 127
 Run a Hive Debug build with `HIVE_MARKET_URL=http://127.0.0.1:8765/` (and `HIVE_MARKET_TEST_KEY=<public key>` if you
 signed with a throwaway key). The override exists only in Debug builds and only accepts `http` for localhost.
 
+## Adding a plugin (Install in Claude Code)
+
+A plugin item has no files: only `item.json`, which becomes `manifest.json` with an empty `files` list. The Hive does not
+download anything for it; the user's `claude` installs it from the pinned origin, after a reinforced confirmation.
+
+```
+swift run --package-path HiveCore hive-market init <path-to>/zeep-hive-releases/market <id> <version> --plugin
+```
+
+Fill in `item.json` as for a skill, plus `reviewScope` (`read`: `full` or `partial`, and a `note` per language saying what
+was read and what was not), `capabilities` with `agent-code`, and `local.claude`: `argv`, `origin` (`url` and a 40-hex
+`commit`), `scope` (`user`), `writes`, `leaves` (per language) and `undo`. The app and `build` accept **only** this
+command form, and refuse anything else:
+
+```
+claude plugin install <id> --marketplace https://<host>/<path>.git#<40-hex commit> --scope user
+```
+
+`undo` is exactly `claude plugin uninstall <id>@<marketplace>` and `claude plugin marketplace remove <marketplace>`.
+Branches, tags, `latest`, `owner/repo` (clones over SSH), SSH, `http`, user info, ports, queries, other scopes and extra
+flags are refused.
+
+Review: Claude's own inventory (`claude plugin details`) shows 0 hooks, skills and MCP for a mod even when it carries
+code, so **do not trust it**. Read the code, and say in `reviewScope` what you read. The app shows that text to the user
+and only says "read in full" when `read` is `full`. An update is a new version folder with the new commit; users on the
+old one see "new version", and the app removes the old install before installing the new one (Claude refuses to install
+another commit while the marketplace entry is still added).
+
 ## Updating, removing and revoking
 
 - **New version of an item:** run `init` for the same id with the new version (or copy the folder), edit, `build`. The app
@@ -120,8 +149,10 @@ items.
 
 ## What is not accepted yet
 
-- **MCP servers and plugins.** The format reserves their types, but the app ignores them. They need an isolation design
-  first (an MCP server runs with the user's permissions and is not confined by the chat's read-only mode, and a plugin hook
-  runs even with the chat isolation on).
+- **MCP servers.** The format reserves the type, but the app ignores it. It needs an isolation design first (an MCP
+  server runs with the user's permissions and is not confined by the chat's read-only mode).
+- **Plugins in the Hive Chat.** Plugins are only installed in the user's own Claude Code; the chat never loads them (a
+  plugin hook runs even with the chat isolation on).
+- **Codex and opencode plugins.** Only Claude has an approved install form.
 - **Items that need credentials, executables or network at install time.**
 - Anything that is not text.

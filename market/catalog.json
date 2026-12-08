@@ -1,11 +1,18 @@
 {
-  "expiresAt" : "2027-03-08T09:42:30Z",
+  "expiresAt" : "2027-01-07T17:05:13Z",
   "items" : [
-
+    {
+      "id" : "legends-claude",
+      "manifest" : {
+        "path" : "legends-claude\/1.6.0\/manifest.json",
+        "sha256" : "fbc7f08258c6438ed1e089521de7737e067f6eaf75d5e6643c1a83b4e653fda7"
+      },
+      "version" : "1.6.0"
+    }
   ],
   "revoked" : [
 
   ],
-  "sequence" : 1,
+  "sequence" : 2,
   "v" : 1
 }

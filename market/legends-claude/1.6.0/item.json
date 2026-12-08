@@ -1,0 +1,106 @@
+{
+  "v": 1,
+  "id": "legends-claude",
+  "type": "plugin",
+  "version": "1.6.0",
+  "title": {
+    "en": "legends-claude",
+    "pt-BR": "legends-claude"
+  },
+  "description": {
+    "en": "An interface mod for Claude Code: clock, session usage and sounds on the terminal screen. It runs inside Claude Code itself, not in Hive Chat. Unofficial, by a third party.",
+    "pt-BR": "Mod de interface para o Claude Code: relógio, uso da sessão e sons na tela do terminal. Roda dentro do próprio Claude Code, não nos chats do Hive. Não oficial, de terceiros."
+  },
+  "highlights": {
+    "en": [
+      "Adds interface elements to your Claude Code sessions in the terminal.",
+      "Applies to every session, not one project: the install is in your user account.",
+      "Nothing changes in Hive chats or in other agents.",
+      "Hive only installs it. Updating and removing is up to you, with Claude's own commands."
+    ],
+    "pt-BR": [
+      "Acrescenta elementos de interface às suas sessões do Claude Code no terminal.",
+      "Vale para todas as sessões, não só para um projeto: a instalação é na sua conta de usuário.",
+      "Nada muda nos chats do Hive nem nos outros agentes.",
+      "O Hive só instala. Atualizar e remover é com você, pelos comandos do próprio Claude."
+    ]
+  },
+  "author": "leolegends",
+  "source": {
+    "repo": "https://github.com/leolegends/legends-claude.git",
+    "commit": "893b4574214155ee31fb970cc35f4fb27edaf001",
+    "license": "MIT"
+  },
+  "reviewedBy": [
+    "Julio Sousa"
+  ],
+  "reviewedAt": "2026-12-08",
+  "reviewScope": {
+    "read": "partial",
+    "note": {
+      "en": "The logic files were read in full; the pixel-art and test files were only checked by structure and search. The plugin was not run.",
+      "pt-BR": "Os arquivos com lógica foram lidos por inteiro; os de arte (pixel-art) e os testes só foram conferidos por estrutura e busca. O plugin não foi executado."
+    }
+  },
+  "specialists": [],
+  "turnModes": [],
+  "agents": {
+    "claude": "supported"
+  },
+  "capabilities": [
+    "agent-code"
+  ],
+  "essential": [],
+  "contextTokens": 0,
+  "local": {
+    "claude": {
+      "method": "plugin",
+      "argv": [
+        "claude",
+        "plugin",
+        "install",
+        "legends-claude",
+        "--marketplace",
+        "https://github.com/leolegends/legends-claude.git#893b4574214155ee31fb970cc35f4fb27edaf001",
+        "--scope",
+        "user"
+      ],
+      "origin": {
+        "url": "https://github.com/leolegends/legends-claude.git",
+        "commit": "893b4574214155ee31fb970cc35f4fb27edaf001"
+      },
+      "scope": "user",
+      "writes": {
+        "en": [
+          "Claude Code settings, plugin list and a copy of the plugin (about 100 files) in your Claude config folder"
+        ],
+        "pt-BR": [
+          "Configurações do Claude Code, lista de plugins e uma cópia do plugin (cerca de 100 arquivos) na pasta de configuração do Claude"
+        ]
+      },
+      "leaves": {
+        "en": [
+          "A copy of the version in Claude's cache and the plugin's own stats file"
+        ],
+        "pt-BR": [
+          "Uma cópia da versão no cache do Claude e o arquivo de contadores do próprio plugin"
+        ]
+      },
+      "undo": [
+        [
+          "claude",
+          "plugin",
+          "uninstall",
+          "legends-claude@legends-claude"
+        ],
+        [
+          "claude",
+          "plugin",
+          "marketplace",
+          "remove",
+          "legends-claude"
+        ]
+      ]
+    }
+  }
+}

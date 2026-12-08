@@ -45,6 +45,29 @@ jobs:
           cmp ../appcast.xml dist/site/appcast.xml
           grep -q '<rss' dist/site/appcast.xml
 
+      # Marketplace catalog: signed by the Hive team and read by the app. Verified before it ships (signature, hashes,
+      # sequence, validity); `item.json` (review metadata) and `README.md` are not published.
+      - name: Verify and add the Marketplace catalog
+        run: |
+          mkdir -p /tmp/live
+          if curl -fsS https://hive.zeeplabs.com.br/market/catalog.json -o /tmp/live/catalog.json 2>/dev/null; then
+            if cmp -s /tmp/live/catalog.json ../market/catalog.json; then
+              # Unchanged catalog (for example a site-only change): integrity is still checked; sequence and validity are not,
+              # the weekly expiry check covers validity.
+              args="--published-sequence 0 --min-days 0"
+            else
+              args="--published-sequence $(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/live/catalog.json","utf8")).sequence)')"
+            fi
+          else
+            args="--published-sequence 0"
+          fi
+          node scripts/verify-market.mjs ../market $args
+          mkdir -p dist/site/market
+          rsync -a --exclude 'item.json' --exclude 'README.md' ../market/ dist/site/market/
+          cmp ../market/catalog.json dist/site/market/catalog.json
+          # Nothing but the catalog may reach the update feed path or the domain file through market/.
+          test ! -e dist/site/market/appcast.xml && test ! -e dist/site/market/CNAME
+
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
@@ -63,6 +86,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Check the live Marketplace catalog
+        run: |
+          for _ in 1 2 3 4 5 6; do
+            if curl -fsS https://hive.zeeplabs.com.br/market/catalog.json | grep -q '"sequence"' \
+              && curl -fsS https://hive.zeeplabs.com.br/market/catalog.json.sig | grep -q .; then exit 0; fi
+            sleep 10
+          done
+          echo "the Marketplace catalog is not being served" >&2
+          exit 1
 
       - name: Check the live update feed
         run: |

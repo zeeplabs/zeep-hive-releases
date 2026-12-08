@@ -15,6 +15,7 @@ Only the maintainers can see the report. We will reply in the advisory thread.
 
 - The Hive app for macOS (the signed DMG published in this repository's Releases).
 - The update feed (`https://hive.zeeplabs.com.br/appcast.xml`) and the update process.
+- The Marketplace catalog (`https://hive.zeeplabs.com.br/market/`) and its signature.
 - The website at `https://hive.zeeplabs.com.br`.
 
 ## Supported versions

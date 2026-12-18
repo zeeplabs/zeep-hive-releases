@@ -3,6 +3,41 @@
     <channel>
         <title>Hive</title>
         <item>
+            <title>0.12.1</title>
+            <pubDate>Fri, 18 Dec 2026 09:34:53 -0300</pubDate>
+            <sparkle:version>15</sparkle:version>
+            <sparkle:shortVersionString>0.12.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Hive 0.12.1 — Fixes for team runs
+
+A plan waiting for your approval comes back after you reopen Hive, cancelling a team run cleans up after itself, and Settings › Teams speaks your language.
+
+### Improved
+
+- **Teams in your language.** Settings › Teams shows the teams that come with Hive (name, roles and steps) in the language of the app. Your own teams show what you wrote.
+- **Clearer error when a team is rejected.** When the JSON of a team has a syntax error, the message points to the line and column.
+- **Approve is the main button.** On the run card, the button now reads "Approve and run" and stands out next to "Reject".
+
+### Fixed
+
+- **A plan waiting for your approval is asked again after Hive reopens.** Before, the run card stayed in progress with no Approve button until you sent a message in another chat.
+- **Cancelling a run leaves nothing behind.** "Cancel run" now removes the worktree and the branch of the writers that were working in parallel. Before, one of them could stay in the project folder with files nobody owned.
+- A recovered approval is asked only once, no matter how many times you open the chat.
+
+### Known limits
+
+- Cancelling a run discards the unfinished work of its writers, including files not yet committed. Stopping a run, or closing its tab, keeps it.
+- Cancelling a run after reopening Hive does not remove the worktrees left by the run that was interrupted: there is no writer alive to discard.
+- The line and column of a rejected team come from the system's JSON parser; on some macOS versions the message may not include them.
+- Not validated yet in the app: the new texts in English, the light theme, and VoiceOver.
+
+---
+
+*Hive is made by Zeep Labs.*
+]]></description>
+            <enclosure url="https://github.com/zeeplabs/zeep-hive-releases/releases/download/v0.12.1/Hive-0.12.1.dmg" length="34471274" type="application/octet-stream" sparkle:edSignature="M4COmEjz91nDu6PSIcOxObiXPc+UX71ojT7u/eZfg/VYSGdKtPDiQPZX/nwYd6gkB1CLrlOdohWFnoi9YK12Ag=="/>
+        </item>
+        <item>
             <title>0.12.0</title>
             <pubDate>Thu, 17 Dec 2026 15:28:21 -0300</pubDate>
             <sparkle:version>14</sparkle:version>
@@ -103,14 +138,6 @@ Hive Chat now belongs to an organization instead of a project, and every agent t
 *Hive is made by Zeep Labs.*
 ]]></description>
             <enclosure url="https://github.com/zeeplabs/zeep-hive-releases/releases/download/v0.11.0/Hive-0.11.0.dmg" length="32585496" type="application/octet-stream" sparkle:edSignature="XZkjjy0FZfk1VXJyj1Yth5CqPoM0hNZExrPY80tK/ORBRjIm5NUqtzxRWYlCkPMw4/05Ix5ekSxTS4KoWU6lDg=="/>
-        </item>
-        <item>
-            <title>0.10.0</title>
-            <pubDate>Sat, 12 Dec 2026 19:13:30 -0300</pubDate>
-            <sparkle:version>12</sparkle:version>
-            <sparkle:shortVersionString>0.10.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/zeeplabs/zeep-hive-releases/releases/download/v0.10.0/Hive-0.10.0.dmg" length="31927307" type="application/octet-stream" sparkle:edSignature="CpqUCzOQpDjU4yXXY3rMxzvZkH5LG9t8CJKVBytSxafdIXxPTPhX1hl6aFRFJlAeXkrIjkScZHCl21gSJX00Ag=="/>
         </item>
     </channel>
 </rss>

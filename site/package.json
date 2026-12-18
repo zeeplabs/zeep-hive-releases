@@ -15,15 +15,15 @@
     "audit": "node scripts/audit.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.2.8",
-    "@fontsource-variable/instrument-sans": "^5.2.6",
-    "@fontsource-variable/martian-mono": "^5.2.6",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/martian-mono": "^5.3.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@types/node": "^22.20.7",
-    "@types/react": "^19.3.3",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^4.4.1",
     "axe-core": "^4.10.3",

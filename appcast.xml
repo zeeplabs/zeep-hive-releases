@@ -3,6 +3,46 @@
     <channel>
         <title>Hive</title>
         <item>
+            <title>0.13.0</title>
+            <pubDate>Fri, 18 Dec 2026 23:25:06 -0300</pubDate>
+            <sparkle:version>16</sparkle:version>
+            <sparkle:shortVersionString>0.13.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Hive 0.13.0 — files and a minimal editor in the right panel
+
+The right panel now shows the files of your project and opens a text file in an editor tab, so you can check or adjust a line without leaving Hive.
+
+### New
+
+- **Files tab.** The first tab of the right panel shows the folder tree of the project (or of its active worktree). Each folder loads only when you open it, and the tree follows changes on disk. Click a file to open it in a tab. Asked for by Eduardo Almeida.
+- **Minimal editor.** Text files open in their own tab. ⌘S saves; if the file changed on disk while you were editing, Hive shows a banner and lets you reload it or keep your version. Saving keeps the file's line endings and its UTF-8 byte-order mark. The editor changes files only inside the project folder and its worktrees; anything else opens read-only.
+- **Syntax colors.** Files up to 256 KB are colored for Swift, TypeScript, JavaScript, Go, Python, JSON, YAML, Markdown, HTML, CSS and shell.
+
+### Improved
+
+- The agent board opens from the sidebar footer, with Option-Command-B or from the toolbar. The count of requests waiting for your decision stays on the sidebar button.
+
+### Removed
+
+- The tab of the right panel that listed agent requests. Decisions are made in the agent board.
+
+### Security
+
+- Hive does not run anything it opens, and the text of the files you open is not written to logs, telemetry or saved state.
+
+### Known limits
+
+- Files over 5 MB do not open in the editor. A file with a line over 200,000 characters opens read-only, because typing in a line that long is slow.
+- Syntax colors stop at 256 KB; larger files stay plain.
+- Not validated yet: deciding agent requests in the agent board with real pending requests, VoiceOver, the English layout of the new screens, and the signed and notarized build.
+
+---
+
+*Hive is made by Zeep Labs.*
+]]></description>
+            <enclosure url="https://github.com/zeeplabs/zeep-hive-releases/releases/download/v0.13.0/Hive-0.13.0.dmg" length="40629329" type="application/octet-stream" sparkle:edSignature="bM/vczOpsMiykdM+O4fkxEsrqaPFqTZ2yy1s1LLjdxG+lzU+i2fRa3hrXRyPXsSisBAOPi108dw0THsCtawRAg=="/>
+        </item>
+        <item>
             <title>0.12.1</title>
             <pubDate>Fri, 18 Dec 2026 09:34:53 -0300</pubDate>
             <sparkle:version>15</sparkle:version>
@@ -92,52 +132,6 @@ Call a team of specialists from a chat, watch what a task is doing, and a round 
 *Hive is made by Zeep Labs.*
 ]]></description>
             <enclosure url="https://github.com/zeeplabs/zeep-hive-releases/releases/download/v0.12.0/Hive-0.12.0.dmg" length="34401788" type="application/octet-stream" sparkle:edSignature="DhPUVxf2YK8wmgIgGMXdTlWLnk//DHNDiUcafnQj7GbKOWDFu3VoG3AYZTU/JKXjhvxXKSHxtYqbXnnMmMsYAA=="/>
-        </item>
-        <item>
-            <title>0.11.0</title>
-            <pubDate>Sat, 12 Dec 2026 19:13:35 -0300</pubDate>
-            <sparkle:version>13</sparkle:version>
-            <sparkle:shortVersionString>0.11.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[## Hive 0.11.0 — One chat per organization
-
-Hive Chat now belongs to an organization instead of a project, and every agent turn runs inside a macOS sandbox.
-
-### New
-
-- **One chat per organization.** A chat is no longer tied to a project. Open it from an organization (right-click › Start chat, or New organization chat), mention a project with `/project`, and the coordinator reads every project of that organization to decide what to delegate. The coordinator only reads: it has no shell and cannot edit files. Work happens in tasks it starts, each in a worktree of its own.
-- **Choose how much it can do.** A new chat starts in Organization access, where tasks start in projects of the same organization without asking for each one. Read only asks for your OK per project. Switch from the chip in the chat header. The mode is kept in memory only: a chat you reopen, or reopen after restarting Hive, starts in Read only. At most 2 levels of tasks, 4 running at once and 12 per conversation; Stop (or Cancel on a task) ends them.
-- **Full access, per project.** A task can be allowed to work outside its worktree in one project, after a confirmation with a checkbox. The coordinator never leaves its sandbox, even then.
-- **Agents run in a sandbox.** Each turn of a Hive Chat agent (Claude, Codex or opencode) runs inside a macOS sandbox generated for that turn: free inside its own worktree, without reading the rest of your home folder beyond a short allowed list. If Hive cannot verify the sandbox, the turn does not start and the chat shows a card with the reason.
-- **Organizations stay apart.** A chat only reads the projects of its own organization. The folders of other organizations are denied in every turn, attachments from another organization's project are refused, and citing one shows an alert and sends nothing.
-- **Your old chats come along.** Chats from before this version move into their organization with their history and a notice about the old project and worktree. Linked sessions are not resumed on their own.
-- **New screens.** A New organization chat sheet that says what the agents can and cannot do, the mode chip with an explanation panel, and a Chats tab grouped by organization.
-
-### Improved
-
-- Agent git commands in a chat worktree run without repository hooks and without fsmonitor, and ignore submodules.
-
-### Security
-
-- Agents of Hive Chat can no longer read your home folder, your SSH keys or the credentials of other organizations by default. Only a list of tool folders, attachments you added and the projects of the chat's organization are readable.
-- The organization coordinator has no GitHub, SSH or provider credentials.
-- Every path that goes into the sandbox profile is validated per Unicode character, so a crafted file name cannot change the profile.
-
-### Known limits
-
-- The sandbox is a deny list over the system defaults: folders outside your home folder stay readable to the agent.
-- Organizations that use the Mac's default Claude account share `~/.claude`. A coordinator of one organization can read the saved sessions of another organization's coordinator and of your terminal Claude sessions. Use an organization profile with its own credentials to avoid it.
-- With the Mac's default account, agents can read the login Keychain file inside the sandbox. Hive says so in the new chat sheet. A profile with its own credentials avoids it.
-- A project registered as a folder that contains a protected folder (for example `~/.config` or `~/Library`) puts that folder within the coordinator's reach.
-- The coordinator can use the web (fetch and search). A malicious file in a project could try to make it send content out through a URL. Only open projects you trust.
-- Hard links to another organization's files cannot be told apart by path.
-- Not validated yet: the light theme, English on screen, VoiceOver and legacy scrollbars on the new screens.
-
----
-
-*Hive is made by Zeep Labs.*
-]]></description>
-            <enclosure url="https://github.com/zeeplabs/zeep-hive-releases/releases/download/v0.11.0/Hive-0.11.0.dmg" length="32585496" type="application/octet-stream" sparkle:edSignature="XZkjjy0FZfk1VXJyj1Yth5CqPoM0hNZExrPY80tK/ORBRjIm5NUqtzxRWYlCkPMw4/05Ix5ekSxTS4KoWU6lDg=="/>
         </item>
     </channel>
 </rss>

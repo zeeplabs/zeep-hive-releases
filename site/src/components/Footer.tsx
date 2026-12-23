@@ -5,6 +5,7 @@ import { CONSENT_OPEN_EVENT } from '../lib/consent'
 import { MotionToggle } from './MotionToggle'
 import logo1x from '../assets/logo-full-72.webp'
 import logo2x from '../assets/logo-full-144.webp'
+import tryMacAppsBadge from '../assets/badge-trymacapps.png'
 
 export function Footer({ t, lang }: { t: Dict; lang: Lang }) {
   return (
@@ -33,6 +34,10 @@ export function Footer({ t, lang }: { t: Dict; lang: Lang }) {
             </button>
           )}
         </nav>
+        <a className="footbadge" href="https://www.trymacapps.com" target="_blank" rel="noopener">
+          <img src={tryMacAppsBadge} alt="Featured on TryMacApps" width="200" height="67" loading="lazy" />
+          <span className="sr-only"> {t.footer.newTab}</span>
+        </a>
       </div>
     </footer>
   )

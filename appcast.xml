@@ -3,6 +3,44 @@
     <channel>
         <title>Hive</title>
         <item>
+            <title>0.14.0</title>
+            <pubDate>Wed, 23 Dec 2026 19:00:15 -0300</pubDate>
+            <sparkle:version>17</sparkle:version>
+            <sparkle:shortVersionString>0.14.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Hive 0.14.0 — take control of your worktrees
+
+The project tree now shows every worktree of a repository and lets you remove several at once, without losing work by accident.
+
+### New
+
+- **Remove several worktrees at once.** Select them and press ⌘⌫. One confirmation lists each worktree with its uncommitted changes and open sessions, and lets you remove only the ones without changes.
+- **Worktrees made outside Hive.** Worktrees created in a terminal or by another tool show up when you add a project and when you come back to Hive, and the ones removed outside leave the tree.
+
+### Improved
+
+- **Org chat follows up on its sub-tasks.** When a sub-task finishes, the coordinator starts a new turn on its own with a much longer result than before (up to 20,000 characters).
+- The removal alerts say that files ignored by git, such as `.env`, are deleted with the folder.
+
+### Fixed
+
+- Removing a single worktree now asks about unsaved files first.
+- A worktree that holds another worktree or another git repository is no longer removed with it.
+- Preparing a worktree for a pull request review or an issue fix no longer drops the entries of other worktrees whose folders are temporarily missing.
+
+### Known limits
+
+- A git repository inside a dependency or build folder (`build`, `node_modules`, `vendor`, `target` and similar), or more than six folders deep, is still deleted with its worktree.
+- Temporary worktrees made by other tools also appear in the tree.
+- Not validated yet: the automatic follow-up of the org chat with a real agent, the English layout of the new alerts, and the signed and notarized build.
+
+---
+
+*Hive is made by Zeep Labs.*
+]]></description>
+            <enclosure url="https://github.com/zeeplabs/zeep-hive-releases/releases/download/v0.14.0/Hive-0.14.0.dmg" length="40846807" type="application/octet-stream" sparkle:edSignature="fD2FhCBw4kYzGx6vaoDzbmKTQku7A6Jo7HY4/0AULzStvxDIeRoMOyA9Vmdv1OxB5JKGt2Y+Rdz+1qhGsv/bAw=="/>
+        </item>
+        <item>
             <title>0.13.0</title>
             <pubDate>Fri, 18 Dec 2026 23:25:06 -0300</pubDate>
             <sparkle:version>16</sparkle:version>
@@ -76,62 +114,6 @@ A plan waiting for your approval comes back after you reopen Hive, cancelling a 
 *Hive is made by Zeep Labs.*
 ]]></description>
             <enclosure url="https://github.com/zeeplabs/zeep-hive-releases/releases/download/v0.12.1/Hive-0.12.1.dmg" length="34471274" type="application/octet-stream" sparkle:edSignature="M4COmEjz91nDu6PSIcOxObiXPc+UX71ojT7u/eZfg/VYSGdKtPDiQPZX/nwYd6gkB1CLrlOdohWFnoi9YK12Ag=="/>
-        </item>
-        <item>
-            <title>0.12.0</title>
-            <pubDate>Thu, 17 Dec 2026 15:28:21 -0300</pubDate>
-            <sparkle:version>14</sparkle:version>
-            <sparkle:shortVersionString>0.12.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[## Hive 0.12.0 — Teams in Hive Chat
-
-Call a team of specialists from a chat, watch what a task is doing, and a round of fixes to sub-tasks and to deleting chats.
-
-### New
-
-- **Teams in Hive Chat.** Type `@` in a chat and pick a team (`@engineering`, `@quick-fix`, `@squad`) or call one by its id. A team runs steps in order: plan, your approval of the plan, the code, tests, project checks, code review, security review and documentation, each by a specialist. A card in the chat shows the run, with Cancel. Teams that write run each writer in a worktree of its own.
-- **Project checks run by Hive.** The tests and checks of the project (found in `package.json`, `pyproject.toml` and similar) run inside the sandbox, and the card shows what ran. A project with none says so instead of passing silently.
-- **Your own teams.** Settings › Teams lists the teams that come with Hive. Duplicate one to make yours (a JSON file in the Hive folder), edit the id, the roles and the steps; Hive checks the team before saving.
-- **Open a task.** Click a task a chat started to open its own tab and see its request, its result and, while it works, its steps live: each tool the agent uses, with the output folded. Secrets that show up in the output are masked on a best-effort basis.
-- **Small edits without leaving the chat.** The coordinator can make a small edit by itself (one file, up to 40 lines, no shell). Anything bigger goes to a specialist that takes over in the same chat and worktree.
-
-### Improved
-
-- A turn of an agent now ends after 15 minutes without any output (up to 2 hours in total), instead of 10 minutes on the clock.
-- The task you give an agent can be longer: up to 16,000 bytes.
-- The run card shows a waiting state, the number of checks and a blocked row more clearly.
-- The text of the new organization chat sheet is readable when the app and macOS use different themes.
-- Agents started by Hive find the tools in your own folders (for example Homebrew or Cargo) when those folders are not writable by others.
-- Typing a very long text through computer use now fails with a clear message instead of an image error.
-
-### Fixed
-
-- Tasks of specialists (Scout, Builder) no longer fail with "The sub-task did not complete" in a project that has its own `.claude/skills`.
-- Cancelling a team run also stops writers working in parallel, and their work no longer lands in the chat.
-- A check that could not run is reported as blocked, not as a failure that burns the writer's attempts, and a failed check or review with nobody to fix it no longer ends the run as a success.
-- A plan waiting for your approval is asked again after Hive is closed or crashes.
-- Duplicating a team can no longer overwrite the original.
-- Leftover worktrees and branches of cancelled or failed team runs are cleaned up.
-
-### Security
-
-- Deleting a chat, an organization or all history, and the retention period, now also delete the team runs of those chats. Before, their text stayed in the local database.
-- Hive reads the files that identify a project (such as `package.json`) only when they are regular files and not too large, so a crafted file cannot make Hive hang.
-- The mask for secrets in a task's live steps recognizes more forms: JSON keys, `Cookie` and key headers, `-u user:password` and common token prefixes.
-- Agents started by Hive only get a tool folder in their path if it is not writable by other accounts (a group-writable folder is accepted only for the `admin` group, as Homebrew uses).
-
-### Known limits
-
-- The mask for secrets is best-effort: it can miss a secret and can hide text that only looks like one. Do not rely on it to share a screen.
-- A tool that stays silent for more than 15 minutes (a long build, for example) ends the turn.
-- Another administrator account on the same Mac can still put a program in a folder that is group-writable for `admin`.
-- Not validated yet in the app: cancelling a run with parallel writers, the order of live steps while a task changes fast, the light theme and English on the new screens, and VoiceOver.
-
----
-
-*Hive is made by Zeep Labs.*
-]]></description>
-            <enclosure url="https://github.com/zeeplabs/zeep-hive-releases/releases/download/v0.12.0/Hive-0.12.0.dmg" length="34401788" type="application/octet-stream" sparkle:edSignature="DhPUVxf2YK8wmgIgGMXdTlWLnk//DHNDiUcafnQj7GbKOWDFu3VoG3AYZTU/JKXjhvxXKSHxtYqbXnnMmMsYAA=="/>
         </item>
     </channel>
 </rss>
